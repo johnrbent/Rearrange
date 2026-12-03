@@ -10,6 +10,8 @@
 
 Rearrange is a collection of utilities for making it easier to work with `NSRange`, `IndexSet`, and `String.Index`.
 
+> Rearrange was created by [@mattmassicotte](https://github.com/mattmassicotte) as part of [Chime](https://github.com/ChimeHQ).
+
 If you need to work with `NSTextRange`/`UITextRange` or just TextKit in general, check out [Glyph][].
 
 [Glyph]: https://github.com/chimeHQ/Glyph 
@@ -20,7 +22,7 @@ Swift Package Manager:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ChimeHQ/Rearrange")
+    .package(url: "https://github.com/johnrbent/Rearrange", from: "2.1.1")
 ]
 ```
 
@@ -76,19 +78,9 @@ subscript(range: Range<Int>) -> Substring?
 subscript(range: NSRange) -> Substring?
 ```
 
-## Contributing and Collaboration
-
-I would love to hear from you! Issues or pull requests work great.
-
-I prefer collaboration, and would love to find ways to work together if you have a similar project.
-
-I prefer indentation with tabs for improved accessibility. But, I'd rather you use the system you want and make a PR than hesitate because of whitespace.
-
-By participating in this project you agree to abide by the [Contributor Code of Conduct](CODE_OF_CONDUCT.md).
-
-[build status]: https://github.com/ChimeHQ/Rearrange/actions
-[build status badge]: https://github.com/ChimeHQ/Rearrange/workflows/CI/badge.svg
-[platforms]: https://swiftpackageindex.com/ChimeHQ/Rearrange
-[platforms badge]: https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FChimeHQ%2FRearrange%2Fbadge%3Ftype%3Dplatforms
-[documentation]: https://swiftpackageindex.com/ChimeHQ/Rearrange/main/documentation
+[build status]: https://github.com/johnrbent/Rearrange/actions
+[build status badge]: https://github.com/johnrbent/Rearrange/actions/workflows/ci.yml/badge.svg
+[platforms]: https://swiftpackageindex.com/johnrbent/Rearrange
+[platforms badge]: https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fjohnrbent%2FRearrange%2Fbadge%3Ftype%3Dplatforms
+[documentation]: https://swiftpackageindex.com/johnrbent/Rearrange/main/documentation
 [documentation badge]: https://img.shields.io/badge/Documentation-DocC-blue
