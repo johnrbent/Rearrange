@@ -6,7 +6,6 @@ on:
       - main
     paths-ignore:
       - 'README.md'
-      - 'CODE_OF_CONDUCT.md'
       - '.editorconfig'
       - '.spi.yml'
   pull_request:
