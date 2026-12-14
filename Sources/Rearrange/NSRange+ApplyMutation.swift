@@ -49,6 +49,24 @@ extension NSRange {
             return self
         }
 
+        let startsBefore = change.range.location < location
+        let endsAfter = change.range.max > max
+
+        if length != 0 && (startsBefore || endsAfter) {
+            // covers us completely, nothing survives
+            if change.range.location <= location && change.range.max >= max {
+                return nil
+            }
+
+            // overlaps our start, only the tail survives
+            if startsBefore {
+                return NSRange(location: change.range.max + change.delta, length: max - change.range.max)
+            }
+
+            // overlaps our end, only the head survives
+            return NSRange(location: location, length: change.range.location - location)
+        }
+
         // range has to be expanded, or possibly completely removed
         return shifted(endBy: change.delta)
     }

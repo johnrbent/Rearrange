@@ -135,4 +135,74 @@ class NSRangeApplyMutationTests: XCTestCase {
 
         XCTAssertNil(NSRange.notFound.apply(change))
     }
+
+    func testApplyTextChangeRemovingStartOfRange() {
+        let range = NSRange(10..<20)
+
+        let change = RangeMutation(range: NSRange(5..<15), delta: -10)
+
+        XCTAssertEqual(range.apply(change), NSRange(5..<10))
+    }
+
+    func testApplyTextChangeRemovingEndOfRange() {
+        let range = NSRange(10..<20)
+
+        let change = RangeMutation(range: NSRange(15..<25), delta: -10)
+
+        XCTAssertEqual(range.apply(change), NSRange(10..<15))
+    }
+
+    func testApplyTextChangeReplacingEntireRange() {
+        let range = NSRange(2..<6)
+
+        XCTAssertNil(range.apply(RangeMutation(range: NSRange(0..<10), delta: -3)))
+        XCTAssertNil(range.apply(RangeMutation(range: NSRange(0..<10), delta: 5)))
+    }
+
+    func testApplyTextChangeOverlappingStartOfIndexSet() {
+        let set = IndexSet(integersIn: NSRange(10..<20))
+
+        let change = RangeMutation(range: NSRange(5..<15), delta: -10)
+
+        XCTAssertEqual(set.apply(change), IndexSet(integersIn: NSRange(5..<10)))
+    }
+
+    func testApplyTextChangeTable() {
+        let range = NSRange(10..<20)
+
+        // (replaced range, delta, expected result)
+        let cases: [(NSRange, Int, NSRange?)] = [
+            // before and after
+            (NSRange(0..<5), -5, NSRange(5..<15)),
+            (NSRange(25..<30), -5, NSRange(10..<20)),
+            // insertions at the edges
+            (NSRange(10..<10), 3, NSRange(13..<23)),
+            (NSRange(20..<20), 3, NSRange(10..<20)),
+            // within
+            (NSRange(12..<15), -3, NSRange(10..<17)),
+            (NSRange(12..<15), 2, NSRange(10..<22)),
+            // overlapping the start: only the tail survives
+            (NSRange(5..<15), -10, NSRange(5..<10)),
+            (NSRange(5..<15), -5, NSRange(10..<15)),
+            (NSRange(5..<15), 5, NSRange(20..<25)),
+            // overlapping the end: only the head survives
+            (NSRange(15..<25), -10, NSRange(10..<15)),
+            (NSRange(15..<25), -5, NSRange(10..<15)),
+            (NSRange(15..<25), 5, NSRange(10..<15)),
+            // covering the whole range
+            (NSRange(5..<25), -20, nil),
+            (NSRange(5..<25), -5, nil),
+            (NSRange(5..<25), 5, nil),
+            (NSRange(10..<25), -5, nil),
+            (NSRange(5..<20), -5, nil),
+            // identical
+            (NSRange(10..<20), -10, NSRange(10..<10)),
+        ]
+
+        for (mutationRange, delta, expected) in cases {
+            let change = RangeMutation(range: mutationRange, delta: delta)
+
+            XCTAssertEqual(range.apply(change), expected, "\(mutationRange) delta \(delta)")
+        }
+    }
 }
