@@ -183,20 +183,28 @@ class NSRangeApplyMutationTests: XCTestCase {
             (NSRange(12..<15), 2, NSRange(10..<22)),
             // overlapping the start: only the tail survives
             (NSRange(5..<15), -10, NSRange(5..<10)),
+            (NSRange(5..<15), 0, NSRange(15..<20)),
             (NSRange(5..<15), -5, NSRange(10..<15)),
             (NSRange(5..<15), 5, NSRange(20..<25)),
             // overlapping the end: only the head survives
             (NSRange(15..<25), -10, NSRange(10..<15)),
+            (NSRange(15..<25), 0, NSRange(10..<15)),
             (NSRange(15..<25), -5, NSRange(10..<15)),
             (NSRange(15..<25), 5, NSRange(10..<15)),
             // covering the whole range
             (NSRange(5..<25), -20, nil),
             (NSRange(5..<25), -5, nil),
             (NSRange(5..<25), 5, nil),
+            (NSRange(5..<25), 0, nil),
             (NSRange(10..<25), -5, nil),
             (NSRange(5..<20), -5, nil),
             // identical
             (NSRange(10..<20), -10, NSRange(10..<10)),
+            (NSRange(10..<20), 0, NSRange(10..<20)),
+            // same-length replacement inside, or touching an edge from outside
+            (NSRange(12..<15), 0, NSRange(10..<20)),
+            (NSRange(5..<10), 0, NSRange(10..<20)),
+            (NSRange(20..<25), 0, NSRange(10..<20)),
         ]
 
         for (mutationRange, delta, expected) in cases {
